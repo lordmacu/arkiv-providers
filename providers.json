@@ -195,7 +195,11 @@
       "movieType": "pelicula",
       "detailPath": "/wp-json/wpreact/v1/movie/{slug}/",
       "downloadsPath": "downloads",
-      "dlLink": "download_link", "dlQuality": "quality", "dlSize": "size", "dlLanguage": "language"
+      "dlLink": "download_link", "dlQuality": "quality", "dlSize": "size", "dlLanguage": "language",
+      "animeType": "anime",
+      "animeDetailPath": "/wp-json/wpreact/v1/anime/{slug}/",
+      "dlSeason": "season",
+      "dlEpisode": "episode"
     }
   }
 ]
