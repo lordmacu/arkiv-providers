@@ -1,0 +1,160 @@
+[
+  {
+    "id": "bitsearch",
+    "name": "BitSearch",
+    "enabled": true,
+    "priority": 60,
+    "baseUrl": "https://bitsearch.to",
+    "searchPath": "/search?q={query}",
+    "needsCloudflare": false,
+    "keywords": {
+      "movie": "{title} {year}",
+      "tv": "{title} S{season:2}E{episode:2}",
+      "season": "{title} S{season:2}",
+      "anime": "{title} {episode_abs:2}"
+    },
+    "languageTokens": ["latino", "castellano", "spanish"],
+    "parser": {
+      "rowSelector": "div.bg-white.rounded-lg.shadow-sm.border.border-gray-200.p-6",
+      "name": { "selector": "h3 a", "attr": "text" },
+      "magnet": { "selector": "a[href^=magnet]", "attr": "href" },
+      "seeds": { "selector": "span.text-green-600", "attr": "text", "regex": "\\d+" },
+      "size": { "selector": "div.text-gray-600.mb-3", "attr": "text" }
+    }
+  },
+  {
+    "id": "nyaa",
+    "name": "Nyaa",
+    "enabled": true,
+    "priority": 70,
+    "baseUrl": "https://nyaa.si",
+    "hostAlt": ["https://nyaa.land"],
+    "searchPath": "/?q={query}&s=seeders&o=desc&f=0&c=0_0",
+    "needsCloudflare": false,
+    "keywords": {
+      "anime": "{title} {episode_abs:2}",
+      "tv": "{title} {episode_abs:2}"
+    },
+    "languageTokens": [],
+    "parser": {
+      "rowSelector": "tr.default,tr.danger,tr.success",
+      "name": { "selector": "td:nth-child(2) a:last-of-type", "attr": "text" },
+      "magnet": { "selector": "td:nth-child(3) a[href^=magnet]", "attr": "href" },
+      "torrentUrl": { "selector": "td:nth-child(3) a[href$=.torrent]", "attr": "href", "resolve": "absolute" },
+      "seeds": { "selector": "td:nth-child(6)", "attr": "text", "regex": "\\d+" },
+      "size": { "selector": "td:nth-child(4)", "attr": "text" }
+    }
+  },
+  {
+    "id": "eztv",
+    "name": "EZTV",
+    "enabled": true,
+    "priority": 55,
+    "baseUrl": "https://eztvx.to",
+    "hostAlt": ["https://eztv.wf", "https://eztv.tf", "https://eztv.yt", "https://eztv1.xyz"],
+    "searchPath": "/search/{query}",
+    "needsCloudflare": true,
+    "requestHeaders": { "Cookie": "layout=def_wlinks; sort_no=100" },
+    "keywords": { "tv": "{title} S{season:2}E{episode:2}" },
+    "languageTokens": [],
+    "parser": {
+      "rowSelector": "tr[name=hover]:has(a.magnet)",
+      "name": { "selector": "td:nth-child(2) a", "attr": "title" },
+      "magnet": { "selector": "td:nth-child(3) a.magnet", "attr": "href" },
+      "seeds": { "selector": "td:nth-child(6)", "attr": "text", "regex": "\\d+" },
+      "size": { "selector": "td:nth-child(4)", "attr": "text" }
+    }
+  },
+  {
+    "id": "elitetorrent",
+    "name": "EliteTorrent",
+    "enabled": true,
+    "priority": 65,
+    "baseUrl": "https://www.elitetorrent.wf",
+    "hostAlt": [],
+    "searchPath": "/?s={query}&x=0&y=0",
+    "needsCloudflare": false,
+    "charset": "utf-8",
+    "keywords": {
+      "movie": "{title}",
+      "tv": "{title}"
+    },
+    "languageTokens": ["latino", "castellano"],
+    "parser": {
+      "rowSelector": "#principal .miniboxs-ficha li:has(span:nth-of-type(2))",
+      "name": { "selector": "div.imagen > a", "attr": "title" },
+      "torrentUrl": { "selector": ".meta a", "attr": "href", "resolve": "absolute" },
+      "size": { "selector": ".voto1", "attr": "text" }
+    },
+    "detail": {
+      "followFrom": "torrentUrl",
+      "magnet": { "selector": "a[href^=magnet]", "attr": "href" }
+    }
+  },
+  {
+    "id": "wolfmax4k",
+    "name": "Wolfmax4K",
+    "enabled": false,
+    "priority": 68,
+    "baseUrl": "https://wolfmax4k.com",
+    "hostAlt": [],
+    "searchPath": "/buscar/{query}",
+    "needsCloudflare": false,
+    "charset": "utf-8",
+    "keywords": { "movie": "{title}", "tv": "{title}" },
+    "languageTokens": ["latino", "castellano"],
+    "parser": {
+      "rowSelector": "a.card.card-movie",
+      "name": { "selector": "h3.title", "attr": "text" },
+      "torrentUrl": { "selector": "", "attr": "href", "resolve": "absolute" }
+    },
+    "_nota": "roto: /buscar/{q} solo devuelve el shell del formulario (curl real: 200 OK, sin Cloudflare); el listado (#resDetalle) se rellena en el cliente vía POST JSON a https://wolfmax4k.com/mvc/controllers/data.find.php con un token CSRF de sesión (visto en assets/u/temp/js/datafind.js). No hay HTML de resultados servido para leer con selectores CSS: los de arriba están reconstruidos fielmente desde ese JS (HttpClient.prototype.buscarDetalle) pero NUNCA se validaron contra HTML realmente servido. Requeriría WebView/JS o un cliente JSON dedicado — fuera del parser declarativo actual. 2026-07"
+  },
+  {
+    "id": "dontorrent",
+    "name": "DonTorrent",
+    "enabled": true,
+    "priority": 62,
+    "baseUrl": "https://todotorrents.org",
+    "hostAlt": [],
+    "searchPath": "/buscar/{query}",
+    "needsCloudflare": false,
+    "charset": "utf-8",
+    "requestHeaders": { "Referer": "https://todotorrents.org/" },
+    "keywords": { "movie": "{title}", "tv": "{title}" },
+    "languageTokens": ["latino", "castellano"],
+    "parser": {
+      "rowSelector": "#buscador p:has(a.text-decoration-none)",
+      "name": { "selector": "a.text-decoration-none", "attr": "text" },
+      "torrentUrl": { "selector": "a.text-decoration-none", "attr": "href", "resolve": "absolute" }
+    },
+    "detail": {
+      "followFrom": "torrentUrl",
+      "torrentUrl": { "selector": "a[href*='.torrent']", "attr": "href", "resolve": "absolute" }
+    },
+    "_nota": "habilitado (Task 12b): el listado (/buscar/{q}, requiere header Referer) parsea nombre+torrentUrl(ficha); la ficha (ej. /pelicula/17783/Coco-) solo expone un <a> a un .torrent directo, nunca magnet/infohash — ahora resuelto vía DetailRules.torrentUrl. 2026-07"
+  },
+  {
+    "id": "divxtotal",
+    "name": "DivxTotal",
+    "enabled": true,
+    "priority": 63,
+    "baseUrl": "https://divxtotal.foo",
+    "hostAlt": [],
+    "searchPath": "/?s={query}",
+    "needsCloudflare": false,
+    "charset": "utf-8",
+    "keywords": { "movie": "{title}", "tv": "{title}" },
+    "languageTokens": ["latino", "castellano"],
+    "parser": {
+      "rowSelector": ".table-archive table tbody tr",
+      "name": { "selector": "td a", "attr": "text" },
+      "torrentUrl": { "selector": "td a", "attr": "href", "resolve": "absolute" }
+    },
+    "detail": {
+      "followFrom": "torrentUrl",
+      "torrentUrl": { "selector": "a.opcion_2", "attr": "href", "resolve": "absolute" }
+    },
+    "_nota": "habilitado (Task 12b): el listado (/?s={q}) parsea nombre+torrentUrl(ficha); la ficha (ej. /peliculas-dvdr/coco-avant-chaneldvd-r2spanish/) expone el .torrent real detrás de a.opcion_2 -> /download_tt.php?u=<base64> -> redirect 302 al .torrent, ya resuelto vía DetailRules.torrentUrl + TorrentSearchApi.resolveDownloadUrl (sigue redirects). 2026-07"
+  }
+]
