@@ -179,5 +179,23 @@
       "torrentUrl": { "selector": "a[href$=.torrent]", "attr": "href", "resolve": "absolute" }
     },
     "_nota": "listado tr.fichserietabla_b -> td a (título+ficha); la ficha expone un .torrent DIRECTO (wp-content/uploads/.../X.torrent) que a[href$=.torrent] toma, saltando el enlace-protegido.com base64. Dominio rota (subtorrents.zip). 2026-07"
+  },
+  {
+    "id": "hacktorrent",
+    "name": "HackTorrent",
+    "enabled": true,
+    "priority": 67,
+    "baseUrl": "https://hacktorrent.to",
+    "hostAlt": [],
+    "languageTokens": ["latino", "castellano"],
+    "jsonApi": {
+      "searchPath": "/wp-json/wpreact/v1/search?query={query}&posts_per_page=20&page=1",
+      "resultsPath": "results",
+      "itemSlug": "slug", "itemTitle": "title", "itemType": "type", "itemYear": "year", "itemLanguage": "language",
+      "movieType": "pelicula",
+      "detailPath": "/wp-json/wpreact/v1/movie/{slug}/",
+      "downloadsPath": "downloads",
+      "dlLink": "download_link", "dlQuality": "quality", "dlSize": "size", "dlLanguage": "language"
+    }
   }
 ]
