@@ -94,21 +94,23 @@
   {
     "id": "wolfmax4k",
     "name": "Wolfmax4K",
-    "enabled": false,
-    "priority": 68,
+    "enabled": true,
+    "priority": 66,
     "baseUrl": "https://wolfmax4k.com",
-    "hostAlt": [],
     "searchPath": "/buscar/{query}",
-    "needsCloudflare": false,
-    "charset": "utf-8",
+    "renderJs": true,
+    "readySelector": "#resDetalle a.card-movie",
     "keywords": { "movie": "{title}", "tv": "{title}" },
     "languageTokens": ["latino", "castellano"],
     "parser": {
-      "rowSelector": "a.card.card-movie",
-      "name": { "selector": "h3.title", "attr": "text" },
+      "rowSelector": "#resDetalle a.card-movie",
+      "name": { "selector": "h3", "attr": "text" },
       "torrentUrl": { "selector": "", "attr": "href", "resolve": "absolute" }
     },
-    "_nota": "roto: /buscar/{q} solo devuelve el shell del formulario (curl real: 200 OK, sin Cloudflare); el listado (#resDetalle) se rellena en el cliente vía POST JSON a https://wolfmax4k.com/mvc/controllers/data.find.php con un token CSRF de sesión (visto en assets/u/temp/js/datafind.js). No hay HTML de resultados servido para leer con selectores CSS: los de arriba están reconstruidos fielmente desde ese JS (HttpClient.prototype.buscarDetalle) pero NUNCA se validaron contra HTML realmente servido. Requeriría WebView/JS o un cliente JSON dedicado — fuera del parser declarativo actual. 2026-07"
+    "detail": {
+      "followFrom": "torrentUrl",
+      "torrentUrl": { "selector": "a[href*='.torrent']", "attr": "href", "resolve": "absolute" }
+    }
   },
   {
     "id": "dontorrent",
