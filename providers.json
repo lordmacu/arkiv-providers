@@ -158,5 +158,26 @@
       "torrentUrl": { "selector": "a.opcion_2", "attr": "href", "resolve": "absolute" }
     },
     "_nota": "habilitado (Task 12b): el listado (/?s={q}) parsea nombre+torrentUrl(ficha); la ficha (ej. /peliculas-dvdr/coco-avant-chaneldvd-r2spanish/) expone el .torrent real detrás de a.opcion_2 -> /download_tt.php?u=<base64> -> redirect 302 al .torrent, ya resuelto vía DetailRules.torrentUrl + TorrentSearchApi.resolveDownloadUrl (sigue redirects). 2026-07"
+  },
+  {
+    "id": "subtorrents",
+    "name": "SubTorrents",
+    "enabled": true,
+    "priority": 64,
+    "baseUrl": "https://www1.subtorrents.zip",
+    "hostAlt": ["https://subtorrents.zip"],
+    "searchPath": "/?s={query}",
+    "keywords": { "movie": "{title}", "tv": "{title}" },
+    "languageTokens": ["latino", "castellano"],
+    "parser": {
+      "rowSelector": "tr.fichserietabla_b",
+      "name": { "selector": "td a", "attr": "title" },
+      "torrentUrl": { "selector": "td a", "attr": "href", "resolve": "absolute" }
+    },
+    "detail": {
+      "followFrom": "torrentUrl",
+      "torrentUrl": { "selector": "a[href$=.torrent]", "attr": "href", "resolve": "absolute" }
+    },
+    "_nota": "listado tr.fichserietabla_b -> td a (título+ficha); la ficha expone un .torrent DIRECTO (wp-content/uploads/.../X.torrent) que a[href$=.torrent] toma, saltando el enlace-protegido.com base64. Dominio rota (subtorrents.zip). 2026-07"
   }
 ]
